@@ -1,1 +1,835 @@
->
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090711">
+<meta name="description" content="BREVE TOWN Official Portal">
+<title>BREVE TOWN</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#090711;
+--panel:#151024;
+--panel2:#201431;
+--purple:#8738ed;
+--purple2:#a855f7;
+--light:#d6b4ff;
+--white:#fff;
+--muted:#aa9bbd;
+--line:#ffffff16;
+--glow:#8738ed55;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;min-height:100vh;overflow-x:hidden;
+background:
+radial-gradient(ellipse at 50% -10%,#41156a 0,transparent 42%),
+radial-gradient(ellipse at 100% 70%,#28113e 0,transparent 35%),
+var(--bg);
+color:var(--white);font-family:Cairo,sans-serif;
+}
+body:before{
+content:"";position:fixed;inset:0;pointer-events:none;
+z-index:-1;opacity:.13;
+background-image:radial-gradient(#c18aff 1px,transparent 1px);
+background-size:38px 38px;
+}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{color:inherit}
+.container{width:min(1120px,92%);margin:auto}
+
+/* LOADER */
+.loader{
+position:fixed;inset:0;z-index:9999;
+display:grid;place-items:center;background:#090711;
+transition:opacity .65s,visibility .65s;
+}
+.loader.hide{opacity:0;visibility:hidden}
+.loader-content{text-align:center}
+.loader-logo{
+width:110px;height:110px;object-fit:cover;
+border-radius:28px;border:2px solid #b66cff;
+margin:0 auto 20px;display:block;
+box-shadow:0 0 25px #8738edaa,0 0 70px #8738ed55;
+animation:logoPulse 2s infinite alternate;
+}
+.loader-title{
+font-size:23px;font-weight:900;
+letter-spacing:3px;color:var(--light);
+}
+.loader-subtitle{
+color:#a98bc7;font-size:10px;
+letter-spacing:4px;margin-top:6px;
+}
+.loader-line{
+height:3px;width:180px;background:#ffffff18;
+border-radius:20px;overflow:hidden;margin:18px auto 0;
+}
+.loader-line:after{
+content:"";display:block;height:100%;width:45%;
+background:linear-gradient(90deg,#8738ed,#e1c4ff,#8738ed);
+animation:loading 1.2s infinite ease-in-out;
+}
+.loader-welcome{color:#bca8d2;font-size:11px;margin-top:15px}
+@keyframes loading{
+from{transform:translateX(-180%)}
+to{transform:translateX(380%)}
+}
+@keyframes logoPulse{
+from{transform:scale(.96);filter:brightness(.85)}
+to{transform:scale(1.05);filter:brightness(1.2)}
+}
+
+/* TOP */
+.announcement{
+text-align:center;padding:10px;
+background:linear-gradient(90deg,#180e27,#2a1241,#180e27);
+border-bottom:1px solid #9d50ef44;
+color:#dec7ff;font-size:12px;
+}
+header{
+position:sticky;top:0;z-index:100;
+background:#100b1eef;backdrop-filter:blur(20px);
+border-bottom:1px solid var(--line);
+box-shadow:0 8px 35px #0003;
+}
+nav{
+min-height:75px;display:flex;align-items:center;
+justify-content:space-between;gap:15px;direction:ltr;
+}
+.brand{
+font-size:20px;font-weight:900;color:#d9b3ff;
+direction:ltr;letter-spacing:.5px;transition:.25s;
+}
+.brand:hover{color:white;text-shadow:0 0 18px var(--purple2)}
+.menu-wrap{position:relative}
+.menu{
+width:45px;height:45px;border-radius:14px;
+background:linear-gradient(145deg,#28163d,#160e22);
+border:1px solid #ffffff22;cursor:pointer;
+display:flex;flex-direction:column;
+justify-content:center;align-items:center;gap:5px;
+transition:.25s;
+}
+.menu span{
+display:block;width:21px;height:2px;
+border-radius:5px;background:#e5caff;transition:.3s;
+}
+.menu:hover,.menu.active{
+background:linear-gradient(135deg,#7624dc,#a855f7);
+border-color:#d6b4ff;box-shadow:0 0 25px var(--glow);
+transform:translateY(-2px);
+}
+.menu:hover span{width:25px;background:white}
+.menu.active span:first-child{transform:translateY(7px) rotate(45deg)}
+.menu.active span:nth-child(2){opacity:0}
+.menu.active span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.dropdown{
+display:none;position:absolute;top:55px;left:0;
+width:235px;padding:10px;background:#171024f5;
+backdrop-filter:blur(20px);border:1px solid #ffffff20;
+border-radius:17px;box-shadow:0 18px 55px #000b;
+direction:rtl;
+}
+.dropdown.open{display:block;animation:dropIn .2s ease}
+@keyframes dropIn{
+from{opacity:0;transform:translateY(-9px)}
+to{opacity:1;transform:translateY(0)}
+}
+.dropdown button{
+width:100%;display:block;text-align:right;
+padding:12px 13px;border:0;border-radius:11px;
+background:transparent;color:#d8c9e8;
+font-size:12px;cursor:pointer;transition:.2s;
+}
+.dropdown button:hover,.dropdown button.selected{
+background:linear-gradient(100deg,#7425cf,#963eea);
+color:white;box-shadow:0 5px 18px #8738ed44;
+padding-right:18px;
+}
+
+/* VIEWS */
+main{min-height:68vh}
+.view{display:none;padding:65px 0;animation:viewIn .4s ease}
+.view.active{display:block}
+@keyframes viewIn{
+from{opacity:0;transform:translateY(12px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* HERO */
+.hero{
+min-height:590px;display:grid;place-items:center;
+text-align:center;padding:75px 0;position:relative;overflow:hidden;
+}
+.hero:before,.hero:after{
+content:"";position:absolute;width:340px;height:340px;
+border-radius:50%;background:#812ce8;filter:blur(130px);
+opacity:.2;pointer-events:none;
+animation:floatGlow 7s ease-in-out infinite alternate;
+}
+.hero:before{top:5%;right:5%}
+.hero:after{bottom:0;left:5%;animation-delay:2s}
+@keyframes floatGlow{
+from{transform:translate(0,0) scale(.85)}
+to{transform:translate(35px,-20px) scale(1.15)}
+}
+.hero-content{position:relative;z-index:1}
+.brand-mark{
+width:145px;height:145px;margin:0 auto 25px;
+display:block;object-fit:cover;border-radius:50%;
+border:4px solid #8738ed;
+box-shadow:0 0 35px #8738ed88,0 0 75px #8738ed33;
+background:#151024;transition:.35s;
+}
+.brand-mark:hover{
+transform:scale(1.07) rotate(3deg);
+box-shadow:0 0 50px #8738ed;
+}
+.eyebrow{
+display:inline-block;border:1px solid #a958ff66;
+background:#8738ed12;padding:8px 18px;
+border-radius:30px;color:#d6b1ff;
+font-size:11px;letter-spacing:1px;
+}
+h1{
+font-size:clamp(43px,9vw,85px);font-weight:900;
+margin:15px 0;
+background:linear-gradient(90deg,#fff,#d9b5ff,#8738ed);
+-webkit-background-clip:text;background-clip:text;
+color:transparent;filter:drop-shadow(0 0 20px #8738ed33);
+}
+.hero p{
+max-width:650px;margin:0 auto 25px;
+color:var(--muted);line-height:2.2;font-size:14px;
+}
+.btn{
+display:inline-block;padding:12px 23px;border-radius:13px;
+background:linear-gradient(110deg,#7624dc,#ad55ff);
+color:white;font-size:12px;font-weight:800;
+border:1px solid #ffffff15;cursor:pointer;
+transition:.25s;box-shadow:0 6px 20px #8738ed22;
+}
+.btn:hover,.btn:focus{
+background:linear-gradient(110deg,#8738ed,#bd82ff);
+transform:translateY(-3px);box-shadow:0 10px 28px #8738ed55;
+}
+.btn.secondary{background:#ffffff08;border:1px solid #a958ff66;box-shadow:none}
+.btn.secondary:hover{background:#8738ed33}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+/* STATS */
+.stats{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:12px;max-width:700px;margin:45px auto 0;
+}
+.stat,.panel{
+background:linear-gradient(145deg,#211532e8,#120d20f2);
+border:1px solid var(--line);border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 12px 35px #0003;
+}
+.stat{
+padding:19px 12px;position:relative;
+overflow:hidden;transition:.3s;
+}
+.stat:hover{
+transform:translateY(-5px);border-color:#a958ff88;
+box-shadow:0 10px 30px #8738ed22;
+}
+.stat strong{display:block;color:#d3a7ff;font-size:25px;font-weight:900}
+.stat span{font-size:10px;color:var(--muted)}
+
+/* HEADINGS */
+.heading{text-align:center;margin-bottom:35px}
+.heading small{color:#bd8aff;letter-spacing:2px;font-weight:800}
+.heading h2{font-size:35px;margin:5px 0;font-weight:900;text-shadow:0 0 25px #8738ed33}
+.heading p{color:var(--muted);font-size:12px}
+.heading h2:after{
+content:"";display:block;width:55px;height:3px;
+border-radius:20px;margin:10px auto 0;
+background:linear-gradient(90deg,#8738ed,#d6b4ff);
+}
+.intro{
+padding:35px;line-height:2.3;color:#c9bdd7;
+font-size:13px;box-shadow:0 15px 45px #0003;
+}
+
+/* RULES */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rule{
+padding:22px;transition:.25s;position:relative;overflow:hidden;
+}
+.rule:before,.product:before{
+content:"";position:absolute;width:100px;height:100px;
+border-radius:50%;background:#8738ed;filter:blur(65px);
+opacity:0;top:-40px;left:-30px;transition:.3s;pointer-events:none;
+}
+.rule:hover:before,.product:hover:before{opacity:.25}
+.rule:hover,.product:hover{
+transform:translateY(-5px);border-color:#b66cff88;
+box-shadow:0 12px 30px #0004,0 0 20px #8738ed16;
+}
+.rule h3{font-size:15px;color:#e0c4ff;margin:0 0 12px}
+.rule ul{padding-right:20px;color:#c5b9d2;font-size:12px;line-height:2.2;margin:0}
+.rule li{margin-bottom:4px}
+.search{
+width:100%;background:#151024;color:white;
+border:1px solid #ffffff22;border-radius:13px;
+padding:14px;margin-bottom:15px;outline:none;
+}
+.search:focus{border-color:var(--purple);box-shadow:0 0 0 4px #8738ed22}
+.tabs{
+display:flex;gap:8px;overflow-x:auto;padding:5px 0 15px;
+scrollbar-width:thin;scrollbar-color:#8738ed #151024;
+}
+.tab{
+white-space:nowrap;background:#211532;color:#d4c4e5;
+border:1px solid var(--line);border-radius:11px;
+padding:10px 15px;font-size:11px;cursor:pointer;transition:.2s;
+}
+.tab.active,.tab:focus{
+background:#8537df;color:white;border-color:#c18aff;
+box-shadow:0 4px 15px #8738ed33;
+}
+
+/* STORE */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.product{
+padding:25px;transition:.25s;position:relative;overflow:hidden;
+background:linear-gradient(145deg,#26163b,#130d20);
+}
+.product-icon{
+width:65px;height:65px;display:grid;place-items:center;
+font-size:32px;margin-bottom:12px;border-radius:20px;
+background:#8738ed1c;border:1px solid #8738ed44;
+box-shadow:0 0 22px #8738ed22;transition:.3s;
+}
+.product:hover .product-icon{
+transform:translateY(-5px) rotate(-5deg) scale(1.08);
+box-shadow:0 0 30px #8738ed77;
+}
+.product h3{font-size:15px;color:#ead8ff}
+.price{font-size:25px;color:#d4a5ff;font-weight:900;text-shadow:0 0 18px #a855f755}
+.price small{font-size:11px}
+.product .btn{width:100%;text-align:center;margin-top:12px}
+
+/* FOUNDERS */
+.founders,.servers{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.founder{
+padding:25px;display:flex;align-items:center;gap:20px;
+background:linear-gradient(145deg,#211532,#120d20);
+border:1px solid #8738ed55;border-radius:22px;
+transition:.3s;position:relative;overflow:hidden;
+}
+.founder:before{
+content:"";position:absolute;width:140px;height:140px;
+background:#8738ed;filter:blur(80px);
+opacity:.13;left:-30px;top:-30px;pointer-events:none;
+}
+.founder:hover{
+transform:translateY(-6px);border-color:#c18aff;
+box-shadow:0 12px 35px #8738ed44;
+}
+.avatar{
+width:105px;height:105px;flex-shrink:0;overflow:hidden;
+border-radius:24px;border:2px solid #a958ff;
+background:#151024;box-shadow:0 0 22px #8738ed66;
+transition:.3s;position:relative;z-index:1;
+}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.founder:hover .avatar img{transform:scale(1.09)}
+.founder h3{color:#e5caff;font-size:19px;margin:0}
+.founder p{font-size:11px;color:var(--muted);margin:5px 0}
+.founder-badge{
+display:inline-block;margin-top:8px;padding:4px 10px;
+border-radius:20px;font-size:10px;color:#e5caff;
+background:#8738ed22;border:1px solid #8738ed66;
+}
+
+/* SERVERS */
+.server{
+padding:25px;display:flex;align-items:center;
+gap:17px;justify-content:space-between;transition:.25s;
+}
+.server:hover{
+transform:translateY(-4px);border-color:#a958ff88;
+box-shadow:0 10px 25px #8738ed22;
+}
+.server p{font-size:11px;color:var(--muted);margin:3px 0}
+.server h3{margin:0;font-size:16px}
+
+/* ACTIVATION */
+.activation{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.activation .panel{padding:25px;transition:.25s}
+.activation .panel:hover{border-color:#a958ff88;transform:translateY(-3px)}
+.activation h3{color:#d5acff}
+.activation ul{color:#c9bdd7;font-size:12px;line-height:2.4;padding-right:20px}
+
+/* JOBS */
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.job{text-align:center;padding:25px;transition:.25s}
+.job:hover{
+transform:translateY(-5px);border-color:#a958ff88;
+box-shadow:0 10px 25px #8738ed22;
+}
+.job-icon{
+width:55px;height:55px;display:grid;place-items:center;
+margin:auto;border-radius:17px;background:#8738ed22;font-size:25px;
+}
+.job h3{font-size:14px}
+.job p{font-size:11px;color:var(--muted)}
+
+/* FOOTER */
+footer{
+border-top:1px solid var(--line);text-align:center;
+padding:40px 10px;color:var(--muted);font-size:11px;
+background:linear-gradient(0deg,#120b1d66,transparent);
+}
+.footer-brand{font-size:24px;color:#d2a6ff;font-weight:900;letter-spacing:1px}
+.footer-line{width:55px;height:3px;background:var(--purple2);border-radius:20px;margin:12px auto}
+.empty{text-align:center;padding:45px 15px;color:#aaa}
+
+/* BACK TO TOP */
+.top-button{
+position:fixed;bottom:22px;left:20px;width:43px;height:43px;
+border:1px solid #a958ff66;border-radius:14px;
+background:#1b1029ef;color:#e5caff;font-size:20px;
+cursor:pointer;z-index:90;opacity:0;visibility:hidden;
+transform:translateY(10px);transition:.25s;
+}
+.top-button.show{opacity:1;visibility:visible;transform:translateY(0)}
+.top-button:hover{background:var(--purple);box-shadow:0 0 25px #8738ed88}
+
+@media(max-width:800px){
+.grid{grid-template-columns:1fr}
+.products{grid-template-columns:repeat(2,1fr)}
+.jobs{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+.view{padding:45px 0}
+.hero{min-height:530px}
+.brand-mark{width:115px;height:115px}
+.heading h2{font-size:27px}
+.products{gap:9px}
+.product{padding:15px}
+.founders,.servers,.activation{grid-template-columns:1fr}
+.avatar{width:90px;height:90px}
+.founder{padding:19px;gap:15px}
+.jobs{grid-template-columns:1fr 1fr}
+.stat{padding:12px 5px}
+.stat strong{font-size:18px}
+.server{flex-wrap:wrap}
+.intro{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+scroll-behavior:auto!important;
+transition-duration:.01ms!important;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+<div class="loader-content">
+<img src="IMG_9522.jpeg" class="loader-logo" alt="BREVE TOWN">
+<div class="loader-title">BREVE TOWN</div>
+<div class="loader-subtitle">OFFICIAL PORTAL</div>
+<div class="loader-line"></div>
+<p class="loader-welcome">جاري تجهيز عالم بريف تاون...</p>
+</div>
+</div>
+
+<div class="announcement">♛ BREVE TOWN — البوابة الرسمية للمدينة</div>
+
+<header>
+<nav class="container">
+<div class="menu-wrap">
+<button class="menu" id="menu" aria-label="القائمة" aria-expanded="false">
+<span></span><span></span><span></span>
+</button>
+<div class="dropdown" id="dropdown">
+<button data-view="home" class="selected">♛ الرئيسية</button>
+<button data-view="intro">✦ نبذة عن المدينة</button>
+<button data-view="rules">📜 القوانين</button>
+<button data-view="store">🛒 المتجر</button>
+<button data-view="jobs">🚔 القطاعات والتقديم</button>
+<button data-view="founders">♛ المؤسسون</button>
+<button data-view="servers">🌐 السيرفرات</button>
+<button data-view="activation">🔑 شروط التفعيل</button>
+<button data-view="contact">✧ انضم إلى بريف تاون</button>
+</div>
+</div>
+<a class="brand" href="#" id="brandHome">♛ BREVE TOWN</a>
+</nav>
+</header>
+
+<main>
+
+<section class="view active" id="home">
+<div class="hero">
+<div class="hero-content container">
+<img class="brand-mark" src="IMG_9522.jpeg" alt="BREVE TOWN Logo">
+<div class="eyebrow">THE OFFICIAL BREVE TOWN PORTAL</div>
+<h1>BREVE TOWN</h1>
+<p>مرحباً بك في عالم بريف تاون، عالم يجمع الواقعية والاحترافية والتحدي. اكتشف أنظمة المدينة واختر القسم الذي تريد زيارته.</p>
+<div class="actions">
+<a class="btn" href="https://discord.gg/bt-1" target="_blank" rel="noopener">انضم إلى السيرفر الأساسي ↗</a>
+<button class="btn secondary" onclick="openView('rules')">استكشف القوانين ↓</button>
+</div>
+<div class="stats">
+<div class="stat"><strong>07</strong><span>أقسام القوانين</span></div>
+<div class="stat"><strong>24/7</strong><span>مجتمع بريف تاون</span></div>
+<div class="stat"><strong>♛</strong><span>تجربة احترافية</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="view" id="intro">
+<div class="container panel intro">
+<div class="heading">
+<small>WELCOME TO BREVE TOWN</small>
+<h2>مرحباً بك في BREVE TOWN</h2>
+</div>
+هذا الموقع هو المرجع الرسمي للاعبين، ويضم القوانين العامة وقوانين الرول بلاي والجهات الرسمية والمتجر وشروط التفعيل. نهدف إلى توفير بيئة منظمة وعادلة وتجربة ممتعة لجميع اللاعبين.
+</div>
+</section>
+
+<section class="view" id="rules">
+<div class="container">
+<div class="heading">
+<small>SERVER REGULATIONS</small>
+<h2>مركز القوانين</h2>
+<p>جميع الأنظمة والقوانين الرسمية لمدينة بريف تاون</p>
+</div>
+<input class="search" id="search" placeholder="ابحث عن قانون...">
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="ruleGrid"></div>
+</div>
+</section>
+
+<section class="view" id="store">
+<div class="container">
+<div class="heading">
+<small>OFFICIAL STORE</small>
+<h2>متجر بريف تاون</h2>
+<p>الخدمات والمنتجات المتوفرة</p>
+</div>
+<div class="products" id="products"></div>
+</div>
+</section>
+
+<section class="view" id="jobs">
+<div class="container">
+<div class="heading">
+<small>JOIN OUR TEAM</small>
+<h2>القطاعات والتقديم</h2>
+<p>كن جزءاً من مجتمع بريف تاون</p>
+</div>
+<div class="jobs">
+<div class="panel job"><div class="job-icon">🚔</div><h3>الشرطة</h3><p>التقديم عبر الديسكورد</p></div>
+<div class="panel job"><div class="job-icon">🚑</div><h3>الإسعاف EMS</h3><p>التقديم عبر الديسكورد</p></div>
+<div class="panel job"><div class="job-icon">⚖️</div><h3>وزارة العدل</h3><p>التقديم عبر الديسكورد</p></div>
+</div>
+</div>
+</section>
+
+<section class="view" id="founders">
+<div class="container">
+<div class="heading">
+<small>THE FOUNDERS</small>
+<h2>المؤسسون</h2>
+<p>قيادة وتأسيس مجتمع BREVE TOWN</p>
+</div>
+<div class="founders">
+<div class="panel founder">
+<div class="avatar"><img src="IMG_9539.jpeg" alt="صورة أسامة"></div>
+<div>
+<h3>أسامة</h3>
+<p>المؤسس · .os1.</p>
+<span class="founder-badge">مؤسس المدينة</span>
+</div>
+</div>
+<div class="panel founder">
+<div class="avatar"><img src="IMG_9540.jpeg" alt="صورة سامي"></div>
+<div>
+<h3>سامي</h3>
+<p>المؤسس · iz9m</p>
+<span class="founder-badge">مؤسس المدينة</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="view" id="servers">
+<div class="container">
+<div class="heading">
+<small>OUR COMMUNITY</small>
+<h2>السيرفرات</h2>
+<p>مجتمعات بريف تاون الرسمية</p>
+</div>
+<div class="servers">
+<div class="panel server">
+<div><h3>السيرفر الأساسي</h3><p>المجتمع الرسمي للمدينة</p></div>
+<a class="btn" href="https://discord.gg/bt-1" target="_blank" rel="noopener">انضم الآن ↗</a>
+</div>
+<div class="panel server">
+<div><h3>سيرفر العصابات</h3><p>مجتمع العصابات الرسمي</p></div>
+<a class="btn" href="https://discord.gg/EUCBHnpkk" target="_blank" rel="noopener">انضم الآن ↗</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="view" id="activation">
+<div class="container">
+<div class="heading">
+<small>ACTIVATION SYSTEM</small>
+<h2>شروط التفعيل</h2>
+<p>الشروط المطلوبة لدخول المدينة</p>
+</div>
+<div class="activation">
+<div class="panel">
+<h3>الشروط العامة</h3>
+<ul>
+<li>العمر المسموح لدخول السيرفر: 13 سنة فما فوق.</li>
+<li>ممنوع استخدام أي شخصية افتراضية إلا من خلال المتجر فقط.</li>
+<li>ممنوع كتابة اسمك باللغة الإنجليزية أو برموز أو تشكيل أو أن يكون اسم شخصية مشهورة.</li>
+<li>يمنع الدخول من أجهزة غير جهازك الشخصي.</li>
+<li>يحق لك امتلاك شخصيتين فقط.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>قبل دخول المدينة</h3>
+<ul>
+<li>قراءة القوانين والالتزام بها.</li>
+<li>احترام جميع اللاعبين والإدارة.</li>
+<li>الالتزام بتعليمات التفعيل.</li>
+<li>استخدام جهازك الشخصي.</li>
+<li>التواصل مع الإدارة عند وجود استفسار.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="view" id="contact">
+<div class="container panel" style="padding:35px;text-align:center">
+<small style="color:#c18aff">BECOME PART OF BREVE TOWN</small>
+<h2>مكانك بين أهل بريف تاون</h2>
+<p style="color:var(--muted);font-size:13px">ابدأ رحلتك وانضم إلى مجتمعنا</p>
+<div class="actions">
+<a class="btn" href="https://discord.gg/bt-1" target="_blank" rel="noopener">السيرفر الأساسي</a>
+<a class="btn secondary" href="https://discord.gg/EUCBHnpkk" target="_blank" rel="noopener">سيرفر العصابات</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="footer-brand">♛ BREVE TOWN</div>
+<div class="footer-line"></div>
+<p>الهيبة تبدأ من هنا</p>
+<p>جميع الحقوق محفوظة لمجتمع BREVE TOWN</p>
+</footer>
+
+<button class="top-button" id="topButton" aria-label="العودة للأعلى">↑</button>
+
+<script>
+const sections=[
+{
+name:"القوانين العامة",
+items:[
+["الاحترام المتبادل",["يجب احترام جميع اللاعبين والإدارة وعدم استخدام الألفاظ المسيئة أو الاستفزازية.","يمنع التنمر أو التشهير أو إثارة المشاكل بين الأعضاء.","يمنع انتحال شخصية لاعب آخر أو أحد أفراد الإدارة."]],
+["الالتزام بتعليمات الإدارة",["يجب الالتزام بالتوجيهات والقرارات الصادرة من الإدارة ضمن صلاحياتها.","يمنع إزعاج الإدارة أو تكرار المنشن دون سبب واضح.","يمكن الاعتراض على القرار عبر القنوات المخصصة وبأسلوب محترم."]],
+["الحسابات والغش",["يمنع استخدام الهاكات أو البرامج أو الثغرات التي تمنح أفضلية غير عادلة.","يمنع مشاركة الحساب بهدف مخالفة الأنظمة أو تمكين شخص آخر من الغش.","يجب الإبلاغ عن الثغرات وعدم استغلالها."]],
+["العدالة داخل السيرفر",["يمنع استغلال الأخطاء التقنية أو الأنظمة لتحقيق مكاسب غير مستحقة.","يمنع الاتفاق على تخريب السيناريوهات أو تعطيل تجربة الآخرين.","تطبق العقوبات بحسب نوع المخالفة وتكرارها وما تقرره الإدارة."]]
+]},
+{
+name:"قوانين الرول بلاي",
+items:[
+["مفهوم الرول بلاي",["يجب تمثيل الشخصية والتصرف بما يناسب الموقف والبيئة داخل اللعبة.","يمنع الخروج عن سياق الشخصية أو تحويل المواقف الجدية إلى مزاح يفسد السيناريو.","يجب إعطاء الآخرين فرصة للتفاعل وعدم فرض نتيجة المشهد عليهم."]],
+["الحياة والخوف على الشخصية",["يجب التعامل مع حياة الشخصية بجدية عند التعرض لخطر واضح.","يمنع تجاهل التهديدات الجدية أو التصرف وكأن الشخصية لا تتأثر بالخطر.","يجب تمثيل الخوف والإصابات والنتائج بما يتناسب مع أحداث السيناريو."]],
+["الموت والإصابات",["يجب الالتزام بنظام الموت والإصابات المعتمد داخل الماب.","يمنع العودة إلى موقع المواجهة أو استكمال نفس الاشتباك بطريقة تلغي نتيجة الإصابة أو الموت.","يمنع تذكر أو استخدام معلومات لا تستطيع الشخصية معرفتها بعد فقدان الوعي وفق نظام السيرفر.","يجب احترام دور المسعفين وإجراءات العلاج والإنعاش داخل السيناريو."]],
+["RDM — القتل العشوائي",["يمنع قتل لاعب دون سبب واضح ومبرر داخل الرول بلاي.","يجب وجود موقف أو تصعيد أو سيناريو يبرر استخدام القوة وفق قوانين السيرفر.","الخلافات الشخصية خارج اللعبة لا تبرر الاعتداء داخلها."]],
+["VDM — استخدام المركبة كسلاح",["يمنع دهس اللاعبين أو استخدام المركبة للاعتداء عليهم دون مبرر سيناريوي.","يمنع صدم المركبات بشكل متعمد لإفساد اللعب أو إجبار الآخرين على التوقف.","يجب قيادة المركبة بطريقة تتناسب مع طبيعة الطريق والموقف."]],
+["NVL — عدم تقدير الحياة",["يمنع تجاهل الخطر الواضح الذي يهدد حياة الشخصية.","يجب التفاعل مع التهديدات والمواقف الخطرة بصورة واقعية.","يمنع القيام بتصرفات متهورة لا يمكن أن تقدم عليها شخصية تحافظ على حياتها."]],
+["Power Gaming — مخالفة الواقعية",["يمنع تنفيذ أفعال غير واقعية أو فرض نتائج على لاعب آخر دون منحه فرصة للرد.","يجب استخدام أوامر التمثيل مثل /me و /do بطريقة واضحة ومنطقية عند الحاجة.","يمنع استغلال خصائص اللعبة لتنفيذ أفعال لا يمكن حدوثها ضمن سياق الرول بلاي."]],
+["Meta Gaming — استخدام المعلومات الخارجية",["يمنع استخدام معلومات تم الحصول عليها خارج اللعبة لتحقيق أفضلية داخل السيناريو.","يمنع نقل معلومات المواقع أو الأحداث من المحادثات الخارجية إلى الشخصية داخل اللعبة.","يجب أن تحصل الشخصية على المعلومات من خلال أحداث الرول بلاي المسموح بها."]],
+["السيناريوهات والتصعيد",["يجب إعطاء المواقف فرصة للتدرج قبل الانتقال إلى التصعيد أو استخدام القوة.","يمنع بدء سيناريو عدائي دون سبب أو سياق مفهوم.","يمنع قطع السيناريو أو الانسحاب منه بقصد تجنب نتائجه.","يجب احترام نهاية السيناريو والنتائج المترتبة عليه."]],
+["المداهمات والاحتلال",["يجب وجود مبرر وسيناريو واضح قبل تنفيذ المداهمة أو احتلال موقع وفق أنظمة السيرفر.","يمنع تنفيذ المداهمات أو الاحتلال بصورة عشوائية أو دون استيفاء الشروط المعتمدة.","يجب احترام حدود السيناريو والأطراف المشاركة فيه."]],
+["الخطف والرهائن",["يجب أن يكون للخطف أو احتجاز الرهائن سبب ضمن سيناريو مفهوم.","يمنع اتخاذ الأصدقاء أو المعارف رهائن بصورة صورية للحصول على أفضلية.","يجب الحفاظ على جدية التفاوض وعدم استخدام الرهينة كوسيلة لإفساد المشهد."]]
+]},
+{
+name:"الشرطة والعسكريون",
+items:[
+["الرتب والزي الرسمي",["يلتزم العسكري بالزي والمركبة والمعدات المناسبة لرتبته ومهمته.","يمنع انتحال رتبة أو صلاحية ليست ممنوحة للشخصية.","يجب احترام التسلسل الإداري والأوامر النظامية."]],
+["التدرج في استخدام القوة",["يجب اختيار الإجراء المناسب للموقف وعدم استخدام قوة غير مبررة.","يكون استخدام القوة متناسباً مع مستوى التهديد داخل السيناريو.","يجب إعطاء التعليمات والتحذيرات عندما يسمح الموقف بذلك."]],
+["التوقيف والقبض",["يجب وجود سبب واضح ومفهوم للتوقيف أو القبض.","يجب توضيح سبب القبض للموقوف متى سمح السيناريو بذلك.","يمنع توقيف المواطنين أو إساءة استخدام الصلاحيات دون مبرر."]],
+["التفتيش والإجراءات",["يجب أن يستند التفتيش إلى سبب وإجراء نظامي داخل الرول بلاي.","تراعى صلاحيات الشخصية والأنظمة المعتمدة عند التفتيش أو المصادرة.","يجب توثيق الإجراءات المهمة وفق نظام السيرفر."]],
+["المطاردات والمركبات",["تراعى سلامة اللاعبين وواقعية القيادة أثناء المطاردة.","يمنع استخدام المركبة بطريقة عبثية أو غير واقعية لإيقاف الآخرين.","يجب الالتزام بتعليمات القيادة والمواقف الميدانية."]],
+["الموقوفون والرهائن",["يجب التعامل مع الموقوفين باحترام وعدم إهانتهم خارج إطار السيناريو.","تراعى سلامة الرهائن وتكون المفاوضات ضمن سياق منطقي.","يمنع استغلال الصلاحيات أو المعدات لتحقيق مكاسب شخصية."]]
+]},
+{
+name:"الإسعاف EMS",
+items:[
+["الحياد وأولوية الحالات",["يلتزم المسعف بالحياد وتقديم الخدمة وفق خطورة الحالة وأولويتها.","يمنع التمييز بين اللاعبين بسبب خلافات أو انتماءات داخل اللعبة.","تنظم الاستجابة للحالات بحسب ظروف الموقع وإمكانية الوصول الآمن."]],
+["أمان موقع البلاغ",["لا يدخل المسعف موقع اشتباك غير مؤمن قبل التأكد من سلامة الوصول وفق السيناريو.","يحق للمسعف طلب تأمين الموقع قبل تقديم الخدمة.","يجب عدم تعريض الطاقم أو المصابين لخطر إضافي دون مبرر."]],
+["التمثيل الطبي",["يستخدم المسعف أوامر /me و /do لشرح الفحص والعلاج عند الحاجة.","يجب تمثيل الإصابة والعلاج بصورة واقعية ومناسبة للحالة.","يمنع تجاهل حالة المصاب أو إنهاء العلاج دون إكمال التمثيل المطلوب."]],
+["المركبات والأدوية",["تستخدم مركبات الإسعاف والمعدات لأغراض العمل فقط.","يمنع بيع الأدوية أو المعدات أو استخدامها لمصلحة شخصية.","يجب المحافظة على مركبات وممتلكات القسم."]],
+["الوفاة والمستشفى",["تُتبع آلية إعلان الوفاة والإجراءات الطبية المعتمدة داخل السيرفر عند الحالات القاتلة.","يُحترم المستشفى باعتباره موقعاً مخصصاً للعلاج وتراعى سلامته.","يمنع الاعتداء على المسعفين أثناء أداء مهامهم دون مبرر سيناريوي معتمد."]]
+]},
+{
+name:"المحكمة والقضاء",
+items:[
+["حرمة المحكمة",["تعد المحكمة موقعاً مخصصاً للإجراءات القضائية ويجب احترام نظامها.","يمنع التشويش على الجلسات أو تعطيلها عمداً.","يلتزم الحاضرون بتوجيهات القاضي داخل الجلسة."]],
+["حياد القاضي",["يلتزم القاضي بالحياد وعدم تفضيل طرف بسبب علاقة أو خلاف شخصي.","يجب الاستماع إلى الأطراف ومنحهم فرصة عادلة لعرض أقوالهم.","يجب أن تستند الأحكام إلى الوقائع والأدلة المقدمة."]],
+["المحامي والسرية",["يحق للمتهم الاستعانة بمحامٍ وفق نظام المحكمة.","تحترم سرية ما يقدمه الموكل لمحاميه ضمن حدود أنظمة السيرفر.","يمنع التأثير غير المشروع على الشهود أو أطراف القضية."]],
+["الأدلة والمذكرات",["تقبل الأدلة التي جُمعت وقدمت بطريقة نظامية داخل الرول بلاي.","تراعى إجراءات مذكرات التفتيش والاعتقال المعتمدة.","يمنع تزوير الأدلة أو إخفاؤها أو تقديم معلومات مضللة للمحكمة."]],
+["الجلسات والأحكام",["تدار الجلسة وفق ترتيب يحدده القاضي.","تعلن الأحكام وأسبابها ضمن سياق القضية.","تطبق الأحكام القضائية وفق صلاحيات الجهات المختصة."]]
+]},
+{
+name:"الإجرام والعصابات",
+items:[
+["السلوك الإجرامي",["يجب أن يكون النشاط الإجرامي ضمن سيناريو واضح ومتوافق مع أنظمة السيرفر.","يمنع مضايقة العسكريين أو استفزازهم بصورة متكررة دون سياق لعب.","يمنع الخروج من اللعبة أو مغادرة السيناريو بقصد تجنب القبض أو نتائجه."]],
+["الاستسلام والتهديد",["يجب التفاعل مع التهديد الجدي بالسلاح بصورة واقعية.","عند تحقق شروط الاستسلام في السيناريو يجب عدم تجاهلها أو مواصلة التصعيد بلا مبرر.","يمنع استغلال الثغرات أو الحركات غير الواقعية للهروب من موقف محسوم."]],
+["السطو والرهائن",["يمنع بدء سرقة بنك دون استيفاء متطلبات السيناريو المعتمدة.","يمنع اتخاذ الأصدقاء أو المعارف رهائن بصورة متفق عليها مسبقاً للحصول على أفضلية.","يجب أن تكون مطالب الرهائن والتفاوض منطقية ضمن أحداث الموقف."]],
+["العصابات",["يلتزم أفراد العصابة بأنظمة السيرفر والسيناريوهات المعتمدة.","يمنع الاعتداء العشوائي على عصابة أخرى دون سبب أو تصعيد مناسب.","يمنع استغلال العضوية أو ممتلكات العصابة لمخالفة القوانين العامة."]]
+]},
+{
+name:"المركبات والقيادة",
+items:[
+["القيادة الواقعية",["يجب قيادة المركبات بما يتناسب مع نوعها والطريق والظروف المحيطة.","يمنع القيادة العبثية أو القفزات غير المنطقية التي تفسد السيناريو.","تراعى سلامة المشاة واللاعبين أثناء القيادة."]],
+["الصدم والحوادث",["يمنع الصدم العشوائي أو المتعمد دون مبرر رول بلاي.","يجب تمثيل الحوادث والإصابات الناتجة عنها وفق طبيعة الموقف.","يمنع استخدام المركبة لإفساد مشهد أو تعطيل لاعب بصورة متعمدة."]],
+["مركبات الجهات الرسمية",["تستخدم المركبات الرسمية من أصحاب الصلاحية ولأغراض العمل.","يمنع الاستيلاء على مركبة رسمية أو استخدامها خارج سياق السيناريو المسموح.","يجب المحافظة على المركبات وإعادتها وفق تعليمات القسم."]]
+]}
+];
+
+let active=0;
+const tabs=document.getElementById("tabs");
+const grid=document.getElementById("ruleGrid");
+const search=document.getElementById("search");
+
+function renderTabs(){
+tabs.innerHTML=sections.map((s,i)=>
+`<button class="tab ${i===active?'active':''}" data-i="${i}">${s.name}</button>`
+).join("");
+tabs.querySelectorAll("button").forEach(b=>{
+b.onclick=()=>{
+active=Number(b.dataset.i);
+renderTabs();
+renderRules();
+};
+});
+}
+
+function renderRules(){
+const q=search.value.trim().toLowerCase();
+let html="";
+sections[active].items.forEach((item,i)=>{
+if(q&&!(item[0]+" "+item[1].join(" ")).toLowerCase().includes(q))return;
+html+=`<article class="panel rule">
+<h3><span style="color:#a45aff">${String(i+1).padStart(2,"0")} — </span>${item[0]}</h3>
+<ul>${item[1].map(x=>`<li>${x}</li>`).join("")}</ul>
+</article>`;
+});
+grid.innerHTML=html||'<p class="empty">لا توجد نتائج مطابقة.</p>';
+}
+renderTabs();
+renderRules();
+search.addEventListener("input",renderRules);
+
+/* STORE PRODUCTS */
+const products=[
+["تفعيل فوري","2.50","⚡"],
+["رتبة VIP","5","👑"],
+["سلاح خفيف","2.50","🔫"],
+["سلاح ثقيل","7.50","💥"],
+["مقر عصابة","20","🏰"],
+["فتح قطاع عسكري","17","🛡️"]
+];
+
+document.getElementById("products").innerHTML=products.map(p=>`
+<div class="panel product">
+<div class="product-icon">${p[2]}</div>
+<h3>${p[0]}</h3>
+<div class="price">${p[1]} <small>﷼</small></div>
+<a class="btn secondary" href="https://discord.gg/bt-1" target="_blank" rel="noopener">اطلب الآن ↗</a>
+</div>
+`).join("");
+
+/* NAVIGATION */
+const menu=document.getElementById("menu");
+const dropdown=document.getElementById("dropdown");
+const menuItems=dropdown.querySelectorAll("button");
+
+function openView(id){
+document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+const target=document.getElementById(id);
+if(target)target.classList.add("active");
+menuItems.forEach(b=>b.classList.toggle("selected",b.dataset.view===id));
+dropdown.classList.remove("open");
+menu.classList.remove("active");
+menu.setAttribute("aria-expanded","false");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+menu.onclick=()=>{
+const opened=dropdown.classList.toggle("open");
+menu.classList.toggle("active",opened);
+menu.setAttribute("aria-expanded",String(opened));
+};
+
+menuItems.forEach(b=>b.onclick=()=>openView(b.dataset.view));
+
+document.getElementById("brandHome").onclick=e=>{
+e.preventDefault();
+openView("home");
+};
+
+document.addEventListener("click",e=>{
+if(!e.target.closest(".menu-wrap")){
+dropdown.classList.remove("open");
+menu.classList.remove("active");
+menu.setAttribute("aria-expanded","false");
+}
+});
+
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape"){
+dropdown.classList.remove("open");
+menu.classList.remove("active");
+menu.setAttribute("aria-expanded","false");
+}
+});
+
+/* BACK TO TOP */
+const topButton=document.getElementById("topButton");
+window.addEventListener("scroll",()=>{
+topButton.classList.toggle("show",window.scrollY>300);
+});
+topButton.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+
+/* 4 SECOND LOADER */
+const loader=document.getElementById("loader");
+setTimeout(()=>{
+loader.classList.add("hide");
+},4000);
+</script>
+
+</body>
+</html>
+
